@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">TapAlong</string>
+    <string name="service_description">Gives spoken and visual directions in Android Settings. You perform every action yourself.</string>
+    <string name="disclosure">Android gives TapAlong access to screen content across apps. While helping, it checks which app is open and looks for matching controls in Settings. Screen data stays in memory on this phone and is never saved or shared. TapAlong cannot tap or change settings for you. Stop ends guidance. You can disable the service at any time.</string>
+    <string name="mic">Tap Ask to use the microphone for one question. Speech stays on this device and is never saved. Spoken directions use fixed phrases with an installed offline voice.</string>
+    <string name="accept">Agree and open accessibility settings</string>
+    <string name="decline">No thanks</string>
+    <string name="enable">Choose TapAlong in Accessibility and turn it on. Then tap Help.</string>
+    <string name="help">Help</string>
+    <string name="ready">How can I help?</string>
+    <string name="example">Try asking “How do I make the letters bigger?”</string>
+    <string name="ask">Ask by voice</string>
+    <string name="manual">Make text bigger</string>
+    <string name="stop">Stop</string>
+    <string name="repeat">Repeat</string>
+    <string name="loading">Preparing offline speech…</string>
+    <string name="listen">Listening…</string>
+    <string name="failed">Voice input unavailable. Choose Make text bigger below.</string>
+    <string name="unknown">I can only help make text bigger so far. Try again or choose below.</string>
+    <string name="open">Open your phone’s Settings app.</string>
+    <string name="display">Tap Display.</string>
+    <string name="size">Tap Display size and text.</string>
+    <string name="font">Tap Font size.</string>
+    <string name="adjust">Move the Font size slider one step to the right.</string>
+    <string name="max_size">Font size is already at its largest.</string>
+    <string name="done">Your text is bigger.</string>
+    <string name="lost">I can’t find the control. Return to the main Settings screen and look for Display.</string>
+    <string name="no_voice">No offline voice. Follow the written steps.</string>
+    <string name="disable">Turn off TapAlong</string>
+</resources>
