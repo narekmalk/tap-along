@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">TapAlong</string>
+    <string name="version">Version %1$s · Build %2$d</string>
     <string name="service_description">Gives spoken and visual directions in Android Settings. You perform every action yourself.</string>
     <string name="disclosure">Android gives TapAlong access to screen content across apps. While helping, it checks which app is open and looks for matching controls in Settings. Screen data stays in memory on this phone and is never saved or shared. TapAlong cannot tap or change settings for you. Stop ends guidance. You can disable the service at any time.</string>
     <string name="mic">Tap Ask to use the microphone for one question. Speech stays on this device and is never saved. Spoken directions use fixed phrases with an installed offline voice.</string>
@@ -11,6 +12,8 @@
     <string name="example">Try asking “How do I make the letters bigger?”</string>
     <string name="ask">Ask by voice</string>
     <string name="manual">Make text bigger</string>
+    <string name="topics">Browse supported settings</string>
+    <string name="back">Back to voice help</string>
     <string name="stop">Stop</string>
     <string name="repeat">Repeat</string>
     <string name="loading">Preparing offline speech…</string>
@@ -22,9 +25,25 @@
     <string name="size">Tap Display size and text.</string>
     <string name="font">Tap Font size.</string>
     <string name="adjust">Move the Font size slider one step to the right.</string>
+    <string name="brightness_step">Slide the highlighted bar right to make the screen brighter or left to dim it.</string>
     <string name="max_size">Font size is already at its largest.</string>
     <string name="done">Your text is bigger.</string>
-    <string name="lost">I can’t find the control. Return to the main Settings screen and look for Display.</string>
+    <string name="lost">I can’t find a clear match. Scroll slowly or return to the main Settings screen.</string>
+    <string name="search_setting">I can’t see the next step. Scroll slowly or use Search in Settings to find “%1$s”.</string>
+    <string name="navigate">Tap %1$s.</string>
+    <string name="found">Here is %1$s. Tap Stop when you’re done.</string>
+    <string name="smart_example">Smart preview · Try “My screen goes dark too soon” or “Where can I adjust the sound?”</string>
+    <string name="thinking">Finding the setting on your phone…</string>
+    <string name="checking_menu">Checking the visible menu…</string>
+    <string name="no_topic">I couldn’t identify a specific setting.</string>
+    <string name="screen_help">Try AI menu guidance</string>
+    <string name="local_model">Offline · %1$s</string>
+    <string name="screen_request">You said “%1$s”. AI can suggest the wrong menu. Only follow a step if it makes sense.</string>
+    <string name="suggestion">Did you mean “%1$s”?</string>
+    <string name="confirm">Yes, show me the steps</string>
+    <string name="retry">Try another question</string>
+    <string name="unsupported">I couldn’t match that to a supported setting. Try a different question.</string>
+    <string name="fallback">Smart mode is unavailable. You can still use Make text bigger.</string>
     <string name="no_voice">No offline voice. Follow the written steps.</string>
     <string name="disable">Turn off TapAlong</string>
 </resources>

@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:allowBackup="false" android:label="TapAlong benchmark"/>
+    <instrumentation android:name=".MenuBenchmark" android:targetPackage="org.tapalong.benchmark" />
+</manifest>

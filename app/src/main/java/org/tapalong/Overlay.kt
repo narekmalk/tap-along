@@ -109,7 +109,7 @@ class Overlay(private val context: Context, ask: () -> Unit, repeat: () -> Unit,
 
     fun display(hint: Hint) {
         help.visibility = View.GONE
-        val text = context.getString(hint.step.message())
+        val text = context.getString(hint.step.message(), hint.label)
         if (instruction.text != text) instruction.text = text
         val target = hint.target
         val gravity = if (target != null && target.y > context.resources.displayMetrics.heightPixels / 2)

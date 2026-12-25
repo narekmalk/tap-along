@@ -4,5 +4,7 @@
 **/build/
 local.properties
 english.zip
+*.litertlm
+*.xnnpack_cache
 *.log
 *.iml

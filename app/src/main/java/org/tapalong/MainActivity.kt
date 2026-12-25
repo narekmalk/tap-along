@@ -27,8 +27,12 @@ private fun Page(content: @Composable ColumnScope.() -> Unit) {
         Surface(Modifier.fillMaxSize(), color = Color(0xfff3faf7)) {
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(20.dp, androidx.compose.ui.Alignment.CenterVertically)) {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall,
-                    color = MaterialTheme.colorScheme.primary)
+                Column {
+                    Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall,
+                        color = MaterialTheme.colorScheme.primary)
+                    Text(stringResource(R.string.version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+                        style = MaterialTheme.typography.titleMedium, color = Color(0xff344f48))
+                }
                 ProvideTextStyle(MaterialTheme.typography.titleLarge) { content() }
             }
         }
@@ -37,8 +41,13 @@ private fun Page(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun Action(label: Int, click: () -> Unit) {
+    Action(stringResource(label), click)
+}
+
+@Composable
+private fun Action(label: String, click: () -> Unit) {
     Button(click, Modifier.fillMaxWidth().heightIn(min = 64.dp)) {
-        Text(stringResource(label), fontSize = 21.sp, lineHeight = 27.sp)
+        Text(label, fontSize = 21.sp, lineHeight = 27.sp)
     }
 }
 
@@ -72,7 +81,11 @@ class MainActivity : ComponentActivity() {
 }
 
 class AskActivity : ComponentActivity() {
-    private var message by mutableIntStateOf(R.string.example)
+    private val example = if (Smart.available) R.string.smart_example else R.string.example
+    private var message by mutableIntStateOf(example)
+    private var proposal by mutableStateOf<Destination?>(null)
+    private var spoken by mutableStateOf("")
+    private var showTopics by mutableStateOf(false)
     private var recording: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,11 +96,31 @@ class AskActivity : ComponentActivity() {
             }
             Page {
                 Text(stringResource(R.string.ready), style = MaterialTheme.typography.headlineMedium)
-                Text(stringResource(message), color = MaterialTheme.colorScheme.primary)
-                if (message != R.string.listen && message != R.string.loading) {
+                if (Smart.available) Text(stringResource(R.string.local_model, Smart.modelName(applicationContext)),
+                    fontSize = 16.sp)
+                val suggested = proposal
+                Text(if (suggested == null) stringResource(message)
+                    else stringResource(R.string.suggestion, suggested.title),
+                    color = MaterialTheme.colorScheme.primary)
+                if (showTopics) {
+                    Action(R.string.back) { showTopics = false }
+                    Destination.entries.forEach { goal ->
+                        Action(goal.title) { startGuide(goal) }
+                    }
+                } else if (spoken.isNotBlank()) {
+                    Text(stringResource(R.string.screen_request, spoken), fontSize = 18.sp)
+                    if (suggested != null) Action(R.string.confirm) { startGuide(suggested) }
+                    Action(R.string.screen_help) {
+                        GuideService.connected?.begin(suggested, spoken)
+                        finish()
+                    }
+                    Action(R.string.topics) { showTopics = true }
+                    Action(R.string.retry) { spoken = ""; proposal = null; message = example }
+                } else if (message !in listOf(R.string.listen, R.string.loading, R.string.thinking)) {
                     Text(stringResource(R.string.mic), fontSize = 18.sp)
                     Action(R.string.ask) { mic.launch(Manifest.permission.RECORD_AUDIO) }
                     Action(R.string.manual) { startGuide() }
+                    if (Smart.available) Action(R.string.topics) { showTopics = true }
                 }
                 Action(R.string.stop) { finish() }
             }
@@ -103,19 +136,29 @@ class AskActivity : ComponentActivity() {
                         withContext(Dispatchers.Main) { message = R.string.listen }
                     }
                 }
-                if (English.wantsLargerText(text)) startGuide() else message = R.string.unknown
+                when {
+                    English.wantsLargerText(text) -> startGuide()
+                    !Smart.available -> message = R.string.unknown
+                    text.isBlank() -> message = R.string.unsupported
+                    else -> {
+                        message = R.string.thinking
+                        proposal = EnglishResolver.resolve(text) { Smart.resolve(applicationContext, it) }
+                        spoken = text.take(160)
+                        message = R.string.no_topic
+                    }
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                message = R.string.failed
+                message = if (message == R.string.thinking) R.string.fallback else R.string.failed
             } catch (_: LinkageError) {
-                message = R.string.failed
+                message = if (message == R.string.thinking) R.string.fallback else R.string.failed
             }
         }
     }
 
-    private fun startGuide() {
-        GuideService.connected?.begin()
+    private fun startGuide(destination: Destination = Destination.TEXT) {
+        GuideService.connected?.begin(destination)
         finish()
     }
 
@@ -126,7 +169,7 @@ class AskActivity : ComponentActivity() {
 
     override fun onPause() {
         recording?.cancel()
-        if (message == R.string.loading || message == R.string.listen) message = R.string.example
+        if (message in listOf(R.string.loading, R.string.listen, R.string.thinking)) message = example
         GuideService.connected?.showButton(true)
         super.onPause()
     }

@@ -1,10 +1,11 @@
 package org.tapalong
 
-enum class Step { OPEN, DISPLAY, SIZE, FONT, ADJUST, MAX, DONE, LOST }
+enum class Step { OPEN, DISPLAY, SIZE, FONT, ADJUST, MAX, DONE, LOST, NAVIGATE, FOUND, THINKING, SEARCH, BRIGHTNESS }
 
 data class Box(val x: Int, val y: Int, val width: Int, val height: Int)
-data class Control(val name: String, val box: Box, val slider: Boolean = false, val max: Boolean = false)
-data class Hint(val step: Step, val target: Box? = null)
+data class Control(val name: String, val box: Box, val slider: Boolean = false, val max: Boolean = false,
+    val navigation: Boolean = false)
+data class Hint(val step: Step, val target: Box? = null, val label: String = "")
 
 object English {
     private val requests = setOf(
@@ -35,6 +36,8 @@ object English {
                 else -> Hint(Step.ADJUST, slider.box)
             }
         }
+        val style = labels.filter { it.name == "font size and style" && it.navigation }
+        if (fonts.isEmpty() && style.size == 1) return Hint(Step.NAVIGATE, style.first().box, "Font size and style")
         for ((name, step) in listOf("font size" to Step.FONT,
             "display size and text" to Step.SIZE, "display" to Step.DISPLAY)) {
             val matches = labels.filter { it.name == name }
